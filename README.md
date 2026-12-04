@@ -58,14 +58,14 @@ Khidmati is a service marketplace website where residents of Kuwait can find, co
 ## Design Notes
 
 - **Colors:** deep teal `#0f4c5c` (trust), gold `#e8a33d` (accent) and warm sand `#fbf6ec` (background sections).
-- **Language:** the interface is in English at this stage, with the brand name in Arabic. A full Arabic (right-to-left) version is planned for a later stage.
+- **Language:** use the language switch in the navigation to change between English and Arabic; Arabic pages use a right-to-left layout.
 - **Sample data:** all names, prices, ratings and booking numbers are placeholders for demonstration.
 - **Contact details:** the email and phone number on the Contact page are examples, not real.
 
 ## Planned Next Stages
 
 1. JavaScript for form validation and interactivity.
-2. Arabic and English language switching with RTL layout.
+2. Arabic and English language switching with RTL layout (implemented in the frontend).
 3. Backend (Node.js and Express) with a database for users, providers and bookings.
 
 ## Notes

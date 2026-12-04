@@ -7,6 +7,7 @@
   <title>Admin Dashboard | Khidmati</title>
   <link rel="icon" type="image/png" href="../images/logo.png">
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../interactive.css">
 </head>
 <body>
 
@@ -92,14 +93,10 @@
         <div class="table-wrap">
           <table class="data">
             <thead>
-              <tr><th>Booking</th><th>Customer</th><th>Provider</th><th>Service</th><th>Amount</th><th>Status</th></tr>
+              <tr><th>Booking</th><th>Customer</th><th>Provider</th><th>Service</th><th>Estimated price</th><th>Status</th></tr>
             </thead>
             <tbody>
-              <tr><td>KH-00425</td><td>Mariam F.</td><td>Abdullah Al-Mutairi</td><td>AC cleaning</td><td>30 KWD</td><td><span class="badge badge-warning">Requested</span></td></tr>
-              <tr><td>KH-00421</td><td>Yousef N.</td><td>Abdullah Al-Mutairi</td><td>Gas refill</td><td>18 KWD</td><td><span class="badge badge-danger">Emergency</span></td></tr>
-              <tr><td>KH-00418</td><td>Sara A.</td><td>Abdullah Al-Mutairi</td><td>AC inspection</td><td>8 KWD</td><td><span class="badge badge-warning">Requested</span></td></tr>
-              <tr><td>KH-00402</td><td>Sara A.</td><td>Fresh Home Cleaning</td><td>Home cleaning</td><td>45 KWD</td><td><span class="badge badge-success">Accepted</span></td></tr>
-              <tr><td>KH-00377</td><td>Sara A.</td><td>Rashid Plumbing</td><td>Plumbing</td><td>12 KWD</td><td><span class="badge badge-success">Completed</span></td></tr>
+              <tr><td colspan="6">No bookings yet.</td></tr>
             </tbody>
           </table>
         </div>
@@ -183,5 +180,10 @@
     </div>
   </footer>
 
+  <script defer src="../js/main.js"></script>
+  <script defer src="../js/validation.js"></script>
+  <script defer src="../js/forms.js"></script>
+  <script defer src="../js/providers.js"></script>
+  <script defer src="../js/dashboard.js"></script>
 </body>
 </html>

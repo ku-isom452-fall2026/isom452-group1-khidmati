@@ -6,6 +6,7 @@
   <title>Booking Confirmation | Khidmati</title>
   <link rel="icon" type="image/png" href="../images/logo.png">
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../interactive.css">
 </head>
 <body>
   <header class="site-header">
@@ -32,21 +33,27 @@
       <div class="container">
         <p class="breadcrumb"><a href="../index.html">Home</a> / Booking Confirmation</p>
         <h1>Booking Confirmation</h1>
-        <p>Sample confirmation page</p>
+        <p>Booking request details</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
         <div class="card">
-          <h2>Sample booking summary</h2>
-          <p><strong>Booking ID:</strong> KH-00418</p>
-          <p><strong>Service:</strong> AC Repair</p>
-          <p><strong>Provider:</strong> Abdullah Al-Mutairi</p>
-          <p><strong>Date and time:</strong> 16 Nov, 10:00 AM</p>
-          <p><strong>Area:</strong> Hawalli</p>
-          <p><strong>Status:</strong> <span class="badge badge-warning">Requested</span></p>
-         
+          <h2>Booking summary</h2>
+          <dl class="summary-list">
+            <dt>Booking number</dt><dd id="booking-number">-</dd>
+            <dt>Service</dt><dd id="service">-</dd>
+            <dt>Provider</dt><dd id="provider">-</dd>
+            <dt>Date &amp; time</dt><dd id="date-time">-</dd>
+            <dt>Address</dt><dd id="address">-</dd>
+            <dt>Payment</dt><dd id="payment">-</dd>
+            <dt>Estimated price</dt><dd id="estimated-price">-</dd>
+          </dl>
+          <div class="form-actions" style="margin-top: 1.5rem;">
+            <a href="services.html" class="btn btn-primary">Browse Services</a>
+            <a href="customer-dashboard.html" class="btn btn-outline">Go to Dashboard</a>
+          </div>
         </div>
       </div>
     </section>
@@ -58,5 +65,10 @@
     </div>
   </footer>
 
+  <script defer src="../js/main.js"></script>
+  <script defer src="../js/validation.js"></script>
+  <script defer src="../js/forms.js"></script>
+  <script defer src="../js/providers.js"></script>
+  <script defer src="../js/dashboard.js"></script>
 </body>
 </html>

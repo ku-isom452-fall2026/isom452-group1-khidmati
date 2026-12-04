@@ -7,6 +7,7 @@
   <title>Provider Dashboard | Khidmati</title>
   <link rel="icon" type="image/png" href="../images/logo.png">
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../interactive.css">
 </head>
 <body>
 
@@ -53,7 +54,7 @@
         <h1>Welcome, Abdullah</h1>
         <p class="muted">Your performance this month.</p>
         <div class="stats">
-          <div class="stat"><strong>3</strong><span>New requests</span></div>
+          <div class="stat"><strong>0</strong><span>New requests</span></div>
           <div class="stat"><strong>24</strong><span>Jobs completed</span></div>
           <div class="stat"><strong>4.9 ★</strong><span>Average rating</span></div>
           <div class="stat"><strong>486 KWD</strong><span>Earnings this month</span></div>
@@ -65,24 +66,10 @@
         <div class="table-wrap">
           <table class="data">
             <thead>
-              <tr><th>Booking</th><th>Customer</th><th>Service</th><th>Area</th><th>Date &amp; time</th><th>Type</th><th>Action</th></tr>
+              <tr><th>Booking</th><th>Customer</th><th>Service</th><th>Provider</th><th>Area</th><th>Date &amp; time</th><th>Type</th><th>Status</th><th>Action</th></tr>
             </thead>
             <tbody>
-              <tr>
-                <td>KH-00418</td><td>Sara A.</td><td>AC inspection</td><td>Hawalli</td><td>14 Nov, 10:00 AM</td>
-                <td><span class="badge badge-info">Normal</span></td>
-                <td><div class="form-actions"><a href="#requests" class="btn btn-primary btn-sm">Accept</a><a href="#requests" class="btn btn-danger btn-sm">Decline</a></div></td>
-              </tr>
-              <tr>
-                <td>KH-00421</td><td>Yousef N.</td><td>Gas refill</td><td>Salmiya</td><td>14 Nov, 1:00 PM</td>
-                <td><span class="badge badge-danger">Emergency</span></td>
-                <td><div class="form-actions"><a href="#requests" class="btn btn-primary btn-sm">Accept</a><a href="#requests" class="btn btn-danger btn-sm">Decline</a></div></td>
-              </tr>
-              <tr>
-                <td>KH-00425</td><td>Mariam F.</td><td>AC cleaning (3 units)</td><td>Kuwait City</td><td>16 Nov, 4:00 PM</td>
-                <td><span class="badge badge-info">Normal</span></td>
-                <td><div class="form-actions"><a href="#requests" class="btn btn-primary btn-sm">Accept</a><a href="#requests" class="btn btn-danger btn-sm">Decline</a></div></td>
-              </tr>
+              <tr class="empty-state"><td colspan="9">No job requests yet.</td></tr>
             </tbody>
           </table>
         </div>
@@ -96,10 +83,7 @@
               <tr><th>Day</th><th>Time</th><th>Job</th><th>Area</th><th>Status</th></tr>
             </thead>
             <tbody>
-              <tr><td>Saturday</td><td>10:00 AM</td><td>AC inspection</td><td>Hawalli</td><td><span class="badge badge-warning">Pending</span></td></tr>
-              <tr><td>Sunday</td><td>9:00 AM</td><td>Installation (split AC)</td><td>Salmiya</td><td><span class="badge badge-success">Confirmed</span></td></tr>
-              <tr><td>Monday</td><td>4:00 PM</td><td>AC cleaning (3 units)</td><td>Kuwait City</td><td><span class="badge badge-warning">Pending</span></td></tr>
-              <tr><td>Tuesday</td><td>-</td><td>Day off</td><td>-</td><td><span class="badge badge-info">Unavailable</span></td></tr>
+              <tr class="empty-state"><td colspan="5">No accepted bookings yet.</td></tr>
             </tbody>
           </table>
         </div>
@@ -191,5 +175,10 @@
     </div>
   </footer>
 
+  <script defer src="../js/main.js"></script>
+  <script defer src="../js/validation.js"></script>
+  <script defer src="../js/forms.js"></script>
+  <script defer src="../js/providers.js"></script>
+  <script defer src="../js/dashboard.js"></script>
 </body>
 </html>
