@@ -7,6 +7,7 @@
   <title>My Dashboard | Khidmati</title>
   <link rel="icon" type="image/png" href="../images/logo.png">
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../interactive.css">
 </head>
 <body>
 
@@ -33,7 +34,7 @@
     </div>
   </header>
 
-  <main class="container dashboard">
+  <main class="container dashboard" hidden>
 
     <aside class="sidebar" aria-label="Dashboard menu">
       <h2>Customer</h2>
@@ -50,13 +51,13 @@
     <div class="dash-main">
 
       <section id="overview">
-        <h1>Hello, Sara</h1>
+        <h1>Hello, Guest</h1>
         <p class="muted">Here is a summary of your activity.</p>
         <div class="stats">
-          <div class="stat"><strong>2</strong><span>Upcoming bookings</span></div>
-          <div class="stat"><strong>9</strong><span>Completed jobs</span></div>
-          <div class="stat"><strong>3</strong><span>Saved addresses</span></div>
-          <div class="stat"><strong>1</strong><span>Reviews waiting</span></div>
+          <div class="stat"><strong>0</strong><span>Upcoming bookings</span></div>
+          <div class="stat"><strong>0</strong><span>Completed jobs</span></div>
+          <div class="stat"><strong>0</strong><span>Saved addresses</span></div>
+          <div class="stat"><strong>0</strong><span>Reviews waiting</span></div>
         </div>
       </section>
 
@@ -68,16 +69,7 @@
               <tr><th>Booking</th><th>Service</th><th>Provider</th><th>Date &amp; time</th><th>Status</th><th>Action</th></tr>
             </thead>
             <tbody>
-              <tr>
-                <td>KH-00418</td><td>AC Repair</td><td>Abdullah Al-Mutairi</td><td>16 Nov, 10:00 AM</td>
-                <td><span class="badge badge-warning">Requested</span></td>
-                <td><a href="confirmation.html?booking=KH-00418" class="btn btn-outline btn-sm">View</a></td>
-              </tr>
-              <tr>
-                <td>KH-00402</td><td>Home Cleaning</td><td>Fresh Home Cleaning</td><td>18 Nov, 2:00 PM</td>
-                <td><span class="badge badge-success">Accepted</span></td>
-                <td><a href="confirmation.html?booking=KH-00402" class="btn btn-outline btn-sm">View</a></td>
-              </tr>
+              <tr class="empty-state"><td colspan="6">No upcoming bookings yet.</td></tr>
             </tbody>
           </table>
         </div>
@@ -91,21 +83,7 @@
               <tr><th>Booking</th><th>Service</th><th>Provider</th><th>Date</th><th>Price</th><th>Status</th><th>Review</th></tr>
             </thead>
             <tbody>
-              <tr>
-                <td>KH-00377</td><td>Plumbing</td><td>Rashid Plumbing</td><td>29 Oct 2026</td><td>12 KWD</td>
-                <td><span class="badge badge-success">Completed</span></td>
-                <td><a href="provider-profile.html" class="btn btn-accent btn-sm">Rate now</a></td>
-              </tr>
-              <tr>
-                <td>KH-00351</td><td>AC Cleaning</td><td>Abdullah Al-Mutairi</td><td>12 Oct 2026</td><td>20 KWD</td>
-                <td><span class="badge badge-success">Completed</span></td>
-                <td>★★★★★</td>
-              </tr>
-              <tr>
-                <td>KH-00320</td><td>Painting</td><td>Color Pro Painters</td><td>2 Oct 2026</td><td>-</td>
-                <td><span class="badge badge-danger">Cancelled</span></td>
-                <td>-</td>
-              </tr>
+              <tr><td colspan="7">No booking history yet.</td></tr>
             </tbody>
           </table>
         </div>
@@ -173,5 +151,10 @@
     </div>
   </footer>
 
+  <script defer src="../js/main.js"></script>
+  <script defer src="../js/validation.js"></script>
+  <script defer src="../js/forms.js"></script>
+  <script defer src="../js/providers.js"></script>
+  <script defer src="../js/dashboard.js"></script>
 </body>
 </html>

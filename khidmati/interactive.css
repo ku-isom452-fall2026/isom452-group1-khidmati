@@ -1,0 +1,327 @@
+/* ==========================================================
+   interactive.css - styles for the JavaScript features
+   (form errors, toasts, password toggle, strength meter, counters,
+   price estimate, filter results, FAQ, back-to-top).
+   Loaded after style.css and uses the same colour variables.
+   ========================================================== */
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.dash-main section[id] {
+  scroll-margin-top: 90px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- Form errors ---------- */
+.field-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35rem;
+  margin: 0.35rem 0 0;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--danger);
+}
+
+.field-error::before {
+  content: "\26A0";
+  flex: none;
+}
+
+input.is-invalid,
+select.is-invalid,
+textarea.is-invalid {
+  border-color: var(--danger);
+  background: #fff8f7;
+}
+
+input.is-invalid:focus,
+select.is-invalid:focus,
+textarea.is-invalid:focus {
+  box-shadow: 0 0 0 3px rgba(179, 57, 47, 0.2);
+}
+
+input.is-valid,
+select.is-valid,
+textarea.is-valid {
+  border-color: var(--success);
+}
+
+fieldset.is-invalid {
+  border-color: var(--danger);
+}
+
+.choice input.is-invalid {
+  outline: 2px solid var(--danger);
+  outline-offset: 2px;
+}
+
+/* Message boxes at the top of a form */
+.form-alert {
+  padding: 0.8rem 1rem;
+  margin-bottom: 1.25rem;
+  border-radius: 8px;
+  border-left: 5px solid var(--primary);
+  background: var(--primary-light);
+  font-weight: 500;
+}
+
+.form-alert.error {
+  border-left-color: var(--danger);
+  background: #fdeceb;
+  color: var(--danger);
+}
+
+.form-alert.success {
+  border-left-color: var(--success);
+  background: #e6f5ec;
+  color: var(--success);
+}
+
+/* Disabled fields (for example date and time during an emergency booking) */
+input:disabled,
+select:disabled,
+textarea:disabled {
+  background: #eef2f3;
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+/* ---------- Password field: Show / Hide ---------- */
+.input-wrap {
+  position: relative;
+}
+
+.input-wrap input {
+  padding-right: 4.5rem;
+}
+
+.toggle-pw {
+  position: absolute;
+  top: 50%;
+  right: 0.5rem;
+  transform: translateY(-50%);
+  padding: 0.25rem 0.6rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--primary);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toggle-pw:hover {
+  background: var(--primary-light);
+}
+
+/* ---------- Password strength meter ---------- */
+.strength {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.strength-bar {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.strength-bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: var(--danger);
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.strength[data-level="1"] .strength-bar span { width: 25%; background: var(--danger); }
+.strength[data-level="2"] .strength-bar span { width: 50%; background: var(--warning); }
+.strength[data-level="3"] .strength-bar span { width: 75%; background: #6a9f3f; }
+.strength[data-level="4"] .strength-bar span { width: 100%; background: var(--success); }
+
+/* ---------- Character counter ---------- */
+.counter {
+  margin: 0.25rem 0 0;
+  font-size: 0.8rem;
+  text-align: right;
+  color: var(--muted);
+}
+
+.counter.near-limit {
+  color: var(--warning);
+  font-weight: 600;
+}
+
+/* ---------- Toasts ---------- */
+#toast-region {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: min(360px, calc(100vw - 2rem));
+}
+
+.toast {
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  border-left: 5px solid var(--primary);
+  background: var(--primary-dark);
+  color: var(--white);
+  font-size: 0.92rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toast-success {
+  border-left-color: #4cc27a;
+}
+
+.toast-error {
+  border-left-color: #ff7b6e;
+}
+
+/* ---------- Booking: price estimate ---------- */
+.estimate {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.15rem 1rem;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+  border: 1px dashed var(--primary);
+  border-radius: var(--radius);
+  background: var(--primary-light);
+}
+
+.estimate span {
+  font-weight: 600;
+}
+
+.estimate strong {
+  font-size: 1.4rem;
+  color: var(--primary-dark);
+}
+
+.estimate small {
+  grid-column: 1 / -1;
+  color: var(--muted);
+}
+
+/* ---------- Provider filter results ---------- */
+.no-results {
+  max-width: 520px;
+  margin: 2rem auto 0;
+  text-align: center;
+}
+
+/* ---------- Success panel (after a form is sent) ---------- */
+.success-panel {
+  text-align: center;
+}
+
+.success-panel:focus {
+  outline: none;
+}
+
+/* ---------- FAQ (native <details> element) ---------- */
+details.faq {
+  border-bottom: 1px solid var(--border);
+}
+
+details.faq:last-child {
+  border-bottom: 0;
+}
+
+details.faq summary {
+  padding: 0.8rem 0;
+  font-weight: 600;
+  color: var(--primary-dark);
+  cursor: pointer;
+  list-style: none;
+}
+
+details.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+details.faq summary::after {
+  content: "+";
+  float: right;
+  font-size: 1.2rem;
+  line-height: 1;
+  color: var(--primary);
+}
+
+details.faq[open] summary::after {
+  content: "\2212";
+}
+
+details.faq p {
+  margin: 0 0 0.9rem;
+}
+
+/* ---------- Dashboards ---------- */
+.stat.bump {
+  animation: stat-bump 0.4s ease;
+}
+
+@keyframes stat-bump {
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.dash-main .badge + .btn {
+  margin-left: 0.25rem;
+}
+
+/* ---------- Back-to-top button ---------- */
+.back-to-top {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 90;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--white);
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+
+.back-to-top:hover {
+  background: var(--primary-dark);
+}
