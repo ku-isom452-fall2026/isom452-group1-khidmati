@@ -112,10 +112,13 @@
             document.querySelector(".provider-count");
 
         if (counter) {
+            const count = K.language === "ar"
+                ? new Intl.NumberFormat("ar-KW").format(visibleCount)
+                : visibleCount;
 
             counter.textContent =
                 K.t("Showing {count} provider(s)")
-                    .replace("{count}", visibleCount);
+                    .replace("{count}", count);
 
         }
 
