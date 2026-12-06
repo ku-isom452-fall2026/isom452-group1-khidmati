@@ -37,7 +37,7 @@
   <main>
     <section class="section section-alt">
       <div class="container">
-        <form class="form-card form-narrow" action="login.html" method="post">
+        <form id="register-form" class="form-card form-narrow" action="register.html" method="post">
           <h1 class="text-center">Create your account</h1>
           <p class="text-center muted">It takes less than a minute.</p>
 
@@ -148,9 +148,12 @@
     </div>
   </footer>
 
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="../js/supabase-config.js"></script>
   <script defer src="../js/main.js"></script>
   <script defer src="../js/validation.js"></script>
   <script defer src="../js/forms.js"></script>
+  <script defer src="../js/auth.js"></script>
   <script defer src="../js/providers.js"></script>
   <script defer src="../js/dashboard.js"></script>
 </body>

@@ -39,9 +39,30 @@
 
     logoutLinks.forEach(function (link) {
 
-        link.addEventListener("click", function () {
+        link.addEventListener("click", async function (event) {
+            event.preventDefault();
+
+            if (!K.supabase) {
+                K.toast("Authentication service is unavailable. Please try again.", "error");
+                return;
+            }
+
+            let error;
+            try {
+                ({ error } = await K.supabase.auth.signOut());
+            } catch (signOutError) {
+                K.toast(signOutError.message || "Could not sign out. Please try again.", "error");
+                return;
+            }
+
+            if (error) {
+                K.toast(error.message, "error");
+                return;
+            }
+
             K.store.remove("khidmati_user");
             K.store.remove("khidmati_authenticated");
+            location.href = "login.html";
         });
 
     });

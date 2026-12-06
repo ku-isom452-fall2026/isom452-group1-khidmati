@@ -37,18 +37,9 @@
   <main>
     <section class="section section-alt">
       <div class="container">
-        <form class="form-card form-narrow" action="customer-dashboard.html" method="post">
+        <form id="login-form" class="form-card form-narrow" action="login.html" method="post">
           <h1 class="text-center">Welcome back</h1>
           <p class="text-center muted">Log in to manage your bookings.</p>
-
-          <div class="form-group">
-            <label for="login-role">I am a</label>
-            <select id="login-role" name="role">
-              <option value="customer">Customer</option>
-              <option value="provider">Service provider</option>
-              <option value="admin">Administrator</option>
-            </select>
-          </div>
 
           <div class="form-group">
             <label for="login-email">Email address</label>
@@ -111,9 +102,12 @@
     </div>
   </footer>
 
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="../js/supabase-config.js"></script>
   <script defer src="../js/main.js"></script>
   <script defer src="../js/validation.js"></script>
   <script defer src="../js/forms.js"></script>
+  <script defer src="../js/auth.js"></script>
   <script defer src="../js/providers.js"></script>
   <script defer src="../js/dashboard.js"></script>
 </body>
