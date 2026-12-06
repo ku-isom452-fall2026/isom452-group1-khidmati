@@ -51,18 +51,18 @@
 
           <div class="form-group">
             <label for="reg-name">Full name</label>
-            <input type="text" id="reg-name" name="name" required>
+            <input type="text" id="reg-name" name="name" autocomplete="name" required>
           </div>
 
           <div class="form-group">
             <label for="reg-email">Email address</label>
-            <input type="email" id="reg-email" name="email" placeholder="you@example.com" required>
+            <input type="email" id="reg-email" name="email" placeholder="you@example.com" autocomplete="email" required>
           </div>
 
           <div class="form-group">
             <label for="reg-phone">Mobile number</label>
-            <input type="tel" id="reg-phone" name="phone" placeholder="+965 5XXX XXXX" required>
-            <p class="form-hint">We will send a verification code to this number.</p>
+            <input type="tel" id="reg-phone" name="phone" placeholder="+965 5XXX XXXX" autocomplete="tel" required>
+            <p class="form-hint">We will only use this number to contact you about bookings.</p>
           </div>
 
           <div class="form-group">
@@ -82,11 +82,11 @@
           <div class="form-row">
             <div class="form-group">
               <label for="reg-password">Password</label>
-              <input type="password" id="reg-password" name="password" minlength="8" required>
+              <input type="password" id="reg-password" name="password" minlength="8" autocomplete="new-password" required>
             </div>
             <div class="form-group">
               <label for="reg-confirm">Confirm password</label>
-              <input type="password" id="reg-confirm" name="confirm" minlength="8" required>
+              <input type="password" id="reg-confirm" name="confirm" minlength="8" autocomplete="new-password" required>
             </div>
           </div>
 

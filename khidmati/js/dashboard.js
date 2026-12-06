@@ -12,6 +12,36 @@
     if (!dashboard) return;
 
     /* ==========================================================
+       ACCESS CHECK
+       auth.js verifies the Supabase session and role, keeps the
+       dashboard hidden, and redirects if the account is not allowed.
+       ========================================================== */
+
+    const ROLE_BY_PAGE = {
+        "customer-dashboard.html": "customer",
+        "provider-dashboard.html": "provider",
+        "admin-dashboard.html": "admin"
+    };
+    const requiredRole = ROLE_BY_PAGE[K.page];
+
+    if (!requiredRole) return;
+
+    if (!K.auth || !K.auth.ready) {
+        location.replace("login.html");
+        return;
+    }
+
+    const cachedUser = K.store.get("khidmati_user");
+    const hasCachedAccess =
+        Boolean(cachedUser) &&
+        cachedUser.role === requiredRole &&
+        K.store.get("khidmati_authenticated") === true;
+
+    /* The real check runs in auth.js; it will reload or redirect if this
+       cached user is missing or stale. */
+    if (!hasCachedAccess) return;
+
+    /* ==========================================================
        SIDEBAR ACTIVE LINK
        ========================================================== */
 
@@ -26,43 +56,6 @@
             });
 
             link.classList.add("active");
-        });
-
-    });
-
-    /* ==========================================================
-       LOGOUT
-       ========================================================== */
-
-    const logoutLinks =
-        document.querySelectorAll(".sidebar a[href$='login.html']");
-
-    logoutLinks.forEach(function (link) {
-
-        link.addEventListener("click", async function (event) {
-            event.preventDefault();
-
-            if (!K.supabase) {
-                K.toast("Authentication service is unavailable. Please try again.", "error");
-                return;
-            }
-
-            let error;
-            try {
-                ({ error } = await K.supabase.auth.signOut());
-            } catch (signOutError) {
-                K.toast(signOutError.message || "Could not sign out. Please try again.", "error");
-                return;
-            }
-
-            if (error) {
-                K.toast(error.message, "error");
-                return;
-            }
-
-            K.store.remove("khidmati_user");
-            K.store.remove("khidmati_authenticated");
-            location.href = "login.html";
         });
 
     });
@@ -103,28 +96,14 @@
 
     if (K.page === "customer-dashboard.html") {
 
-        const user = K.store.get("khidmati_user");
-        const isAuthenticated = K.store.get("khidmati_authenticated");
-
-        if (!user || user.role !== "customer" || isAuthenticated !== true) {
-            location.href = "login.html";
-            return;
-        }
-
-        dashboard.hidden = false;
         const bookings = K.store.get("khidmati_bookings");
+        const heading =
+            document.querySelector("#overview h1");
 
-        if (user) {
-
-            const heading =
-                document.querySelector("#overview h1");
-
-            if (heading) {
-                heading.textContent = user.name ?
-                    K.t("Hello, ") + user.name :
-                    K.t("Hello, Guest");
-            }
-
+        if (heading) {
+            heading.textContent = cachedUser.name ?
+                K.t("Hello, ") + cachedUser.name :
+                K.t("Hello, Guest");
         }
 
         const upcomingBody =
@@ -192,6 +171,13 @@
        ========================================================== */
 
     if (K.page === "provider-dashboard.html") {
+
+        const heading =
+            document.querySelector("#overview h1");
+
+        if (heading && cachedUser.name) {
+            heading.textContent = K.t("Welcome, ") + cachedUser.name;
+        }
 
         const requests =
             document.querySelector("#requests");
