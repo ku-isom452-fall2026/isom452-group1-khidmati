@@ -7,8 +7,6 @@
 
     "use strict";
 
-    const K = window.Khidmati;
-
     const forms = document.querySelectorAll(
         "form:not(.filters):not(.hero-search)"
     );
@@ -189,17 +187,11 @@
 
         }
 
-        /* Password strength is only enforced when creating a password,
-           never when signing in with an existing one. */
-
-        const passwordPolicy =
-            field.name === "password" &&
-            field.form &&
-            field.form.id === "register-form";
+        /* Password */
 
         if (
             !error &&
-            passwordPolicy &&
+            field.name === "password" &&
             value !== ""
         ) {
 
@@ -210,9 +202,8 @@
             }
 
             if (
-                !error &&
-                (!/[A-Za-z]/.test(value) ||
-                !/\d/.test(value))
+                !/[A-Za-z]/.test(value) ||
+                !/\d/.test(value)
             ) {
 
                 error =
@@ -376,12 +367,7 @@
         error.textContent =
             message;
 
-        const container =
-            field.closest(".form-group") ||
-            field.closest("fieldset") ||
-            field.parentNode;
-
-        container.appendChild(
+        field.parentNode.appendChild(
             error
         );
     }

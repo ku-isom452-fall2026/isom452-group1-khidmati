@@ -264,24 +264,9 @@ table.data td:first-child {
   line-height: 1.2;
 }
 
-.main-nav button.btn {
-  margin-left: 0.25rem;
-  padding: 0.5rem 1.15rem;
-  border-radius: 999px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  line-height: 1.2;
-}
-
 .main-nav a.btn-primary {
   background: linear-gradient(135deg, var(--primary) 0%, #17707f 100%);
   box-shadow: 0 4px 12px rgba(15, 76, 92, 0.28);
-}
-
-.main-nav button.btn-primary {
-  background: linear-gradient(135deg, var(--primary) 0%, #17707f 100%);
-  box-shadow: 0 4px 12px rgba(15, 76, 92, 0.28);
-  color: var(--white);
 }
 
 .main-nav a.btn-primary:hover {
@@ -289,18 +274,9 @@ table.data td:first-child {
   box-shadow: 0 8px 18px rgba(15, 76, 92, 0.32);
 }
 
-.main-nav button.btn-primary:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 8px 18px rgba(15, 76, 92, 0.32);
-}
-
 .main-nav a.btn-outline:hover {
   background: var(--primary);
   color: var(--white);
-}
-
-.main-nav [data-auth-indicator] {
-  cursor: default;
 }
 
 .main-nav .nav-auth-start,
@@ -414,9 +390,8 @@ table.data td:first-child {
 }
 
 .btn-outline {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+    display: inline-flex;
+    align-items: left;
   border-color: var(--primary);
   color: var(--primary);
   background: transparent;
@@ -1263,10 +1238,6 @@ table.data tbody tr:hover {
   color: var(--primary);
 }
 
-.dash-main {
-  min-width: 0;
-}
-
 .dash-main section {
   margin-bottom: 2.5rem;
 }
@@ -1440,10 +1411,6 @@ table.data tbody tr:hover {
   }
 
   .main-nav a.btn {
-    margin: 0.25rem 0 0;
-  }
-
-  .main-nav button.btn {
     margin: 0.25rem 0 0;
   }
 }

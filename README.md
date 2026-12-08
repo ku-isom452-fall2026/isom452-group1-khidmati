@@ -2,7 +2,7 @@
 Group 1: Khidmati
 # Khidmati (خدمتي): Home Services Booking Platform for Kuwait
 
-> The frontend includes JavaScript interactions and Supabase email/password authentication. Booking and dashboard data are still demonstration data; see the Supabase setup below.
+> **Stage 1: HTML & CSS implementation.** This stage covers page structure, navigation, styling, layout and forms. There is no JavaScript or backend yet.
 
 ## About the Project
 
@@ -64,30 +64,13 @@ Khidmati is a service marketplace website where residents of Kuwait can find, co
 
 ## Planned Next Stages
 
-1. Connect the remaining booking, provider and dashboard features to Supabase.
+1. JavaScript for form validation and interactivity.
 2. Arabic and English language switching with RTL layout (implemented in the frontend).
-3. Store users, providers and bookings in Supabase.
-
-## Supabase Authentication Setup
-
-1. In the Supabase SQL Editor, run [`supabase/migrations/20261206110000_auth_profiles.sql`](./supabase/migrations/20261206110000_auth_profiles.sql).
-2. Serve the `khidmati/` directory over HTTP (for example, with VS Code Live Server); do not open the pages as `file://`.
-3. In Supabase Authentication settings, enable the Email provider and set the Site URL to your local or deployed site origin. With email confirmation enabled, users must confirm their address before signing in.
-4. Registration creates customer or provider accounts. To grant administrator access, run this in the SQL Editor with the intended account email:
-
-   ```sql
-   update public.profiles
-   set role = 'admin'
-   where id = (
-       select id from auth.users where email = 'admin@example.com'
-   );
-   ```
-
-The migration creates a private-to-each-user `profiles` table and prevents users from changing their own role. The publishable key in `khidmati/js/supabase-config.js` is intended for browser use; never put a Supabase secret or service-role key in the site.
+3. Backend (Node.js and Express) with a database for users, providers and bookings.
 
 ## Notes
 
-- Booking and dashboard data remain sample/local data; only signup and sign-in use Supabase currently.
+- All form buttons link to the next logical page, so the website can be walked through without a backend.
 - Pages and sample data are for educational purposes only.
 
 ---
